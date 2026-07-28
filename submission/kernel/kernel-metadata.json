@@ -1,0 +1,13 @@
+{
+  "id": "tarunnn123/biohub-cellpose-motile-submit",
+  "title": "biohub cellpose motile submit",
+  "code_file": "notebook.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": false,
+  "enable_internet": false,
+  "dataset_sources": ["tarunnn123/biohub-cellpose-motile-submission"],
+  "competition_sources": ["biohub-cell-tracking-during-development"],
+  "kernel_sources": []
+}
