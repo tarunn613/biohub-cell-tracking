@@ -1,0 +1,42 @@
+# ---------------------------------------------------------------
+# Competition data + everything derived from it.
+# `data/` holds ~5 GB of Kaggle .zarr/.geff stores plus cached
+# Cellpose masks. Re-create it with tools/download_datasets.py.
+# ---------------------------------------------------------------
+data/*
+!data/README.md
+
+# Cached / generated artifacts
+submission.csv
+*.npy
+*.npz
+*.pt
+*.pth
+*.ckpt
+*.log
+
+# Big renders (GIFs are 10-40 MB each; keep only assets/tracks_demo.gif)
+*.gif
+!assets/tracks_demo.gif
+
+# Local scratch
+scratchpad/
+kaggle_submit/kout/
+kaggle_submit/koutput/
+kaggle_submit/dataset/submission.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# macOS / editors
+.DS_Store
+.idea/
+.vscode/
+
+# Agent-local config
+.claude/
+CLAUDE.md

@@ -1,0 +1,36 @@
+# biohub cell-tracking — Python dependencies
+#
+# Verified working set (macOS 26.5 / Apple M5 / Python 3.14.6):
+#   numpy 2.4.6  scipy 1.17.1  zarr 3.2.1  pandas 3.0.3  networkx 3.6.1
+#   scikit-image 0.26.0  scikit-learn 1.9.0  matplotlib 3.11.0  imageio 2.37.3
+#   torch 2.12.0  cellpose 4.2.1.1  motile 0.4.0 (ilpy 0.6.0 + pyscipopt 6.2.1)
+#
+# Install:  python3 -m pip install -r requirements.txt
+
+# --- core: I/O, geometry, graphs, scoring ---
+numpy>=2.0
+scipy>=1.13
+zarr>=3.0            # competition data is Zarr v3 / OME-NGFF v0.5
+pandas>=2.0
+networkx>=3.0
+scikit-image>=0.24
+
+# --- detection: Cellpose-SAM (cpsam) ---
+# torch is a cellpose dependency. This project pins torch==2.12.0 locally because the
+# same environment is used for LoRA fine-tuning — never let pip move it. On Apple
+# Silicon set PYTORCH_ENABLE_MPS_FALLBACK=1 (a few cellpose ops have no MPS kernel).
+torch>=2.4
+cellpose>=4.2
+
+# --- linking: motile global ILP ---
+# Pulls ilpy + pyscipopt; SCIP ships inside the wheel, so no native build is needed.
+motile>=0.4
+
+# --- tooling: visualisation, data fetch ---
+matplotlib>=3.8
+imageio>=2.30
+kaggle>=2.2
+
+# --- optional ---
+# scikit-learn>=1.4    # only for the learned edge classifier (experiments/learned-edge)
+# napari[pyqt6]>=0.7   # interactive 3D viewer for tools/view_*_napari.py; needs a display
