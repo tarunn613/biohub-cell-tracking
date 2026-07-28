@@ -260,6 +260,10 @@ branched from `master` so it inherits `src/` and can be run and scored the same 
 | `experiments/learned-edge` | Gradient-boosted edge classifier on motion + appearance features → `-log(p)` motile cost | honest held-out gain only **+1.8%** |
 | `experiments/division-cnn` | 3D CNN on 3-frame crops → `P(divide)` → motile `Split` cost | shipped **+0.007 LB**, but the gain was edge recovery, not division credit |
 | `experiments/trackastra` | Transformer linker; no public 3D checkpoint, so one was trained from the GEFF lineages | **parked** — undertrained, weight AUC 0.673 < plain distance 0.798 |
+| `experiments/motion-prior` | Iterative velocity extrapolation as the edge cost | **abandoned** — 0.790 → 0.751; 1-frame velocity is noise |
+
+Each branch carries a README explaining the idea, the measured result, and why it did or did
+not ship. Negative results are kept deliberately.
 
 Full write-ups, including what failed and why, are in [docs/experiments.md](docs/experiments.md).
 
